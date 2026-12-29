@@ -1,0 +1,27 @@
+.cv-paper {
+    background: #fafaf9;
+    color: #1f2937;
+    border-radius: var(--radius);
+    padding: 2.25rem 2rem;
+    min-height: 520px;
+    box-shadow: var(--shadow);
+}
+
+.cv-paper-header {
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.cv-paper-header h2 {
+    color: #0f172a;
+    font-size: 1.75rem;
+    margin: 0 0 0.35rem;
+    letter-spacing: -0.02em;
+}
+
+.cv-paper-contact {
+    margin: 0;
+    color: #4b5563;
+    font-size: 0.95rem;
+}
