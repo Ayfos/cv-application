@@ -1,13 +1,22 @@
 import { useState } from 'react'
 import '../styles/Education.css'
 import Field from './Field'
+import { formatDate } from '../utils/formatDate'
 
 function Education({ escuela, setEscuela, titulo, setTitulo, fecha, setFecha }) {
     const [isEditing, setIsEditing] = useState(true)
 
     return (
         <div className="education">
-            <h2>Formación académica</h2>
+            <div className="section-header">
+                <h2>Formación académica</h2>
+                {!isEditing && (
+                    <button type="button" onClick={() => setIsEditing(true)}>
+                        Editar
+                    </button>
+                )}
+            </div>
+
             {isEditing ? (
                 <div>
                     <Field
@@ -33,13 +42,10 @@ function Education({ escuela, setEscuela, titulo, setTitulo, fecha, setFecha }) 
                     </button>
                 </div>
             ) : (
-                <div>
-                    <p>Escuela: {escuela}</p>
-                    <p>Título: {titulo}</p>
-                    <p>Fecha de graduación: {fecha}</p>
-                    <button type="button" onClick={() => setIsEditing(true)}>
-                        Editar
-                    </button>
+                <div className="section-data">
+                    <p><span className="data-label">Escuela:</span> {escuela}</p>
+                    <p><span className="data-label">Título:</span> {titulo}</p>
+                    <p><span className="data-label">Fecha:</span> {formatDate(fecha)}</p>
                 </div>
             )}
         </div>
